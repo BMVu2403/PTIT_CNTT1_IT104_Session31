@@ -2,10 +2,17 @@ import type { Post } from "./types";
 
 interface PostListProps {
   posts: Post[];
+  onEditClick: (post: Post) => void;
   onBlockClick: (post: Post) => void;
+  onDeleteClick: (post: Post) => void;
 }
 
-const PostList: React.FC<PostListProps> = ({ posts, onBlockClick }) => {
+const PostList: React.FC<PostListProps> = ({
+  posts,
+  onEditClick,
+  onBlockClick,
+  onDeleteClick,
+}) => {
   return (
     <table className="table">
       <thead>
@@ -45,8 +52,18 @@ const PostList: React.FC<PostListProps> = ({ posts, onBlockClick }) => {
               >
                 {post.status === "Đã xuất bản" ? "Chặn" : "Bỏ chặn"}
               </button>
-              <button className="btn btn-edit">Sửa</button>
-              <button className="btn btn-delete">Xóa</button>
+              <button
+                className="btn btn-edit"
+                onClick={() => onEditClick(post)}
+              >
+                Sửa
+              </button>
+              <button
+                className="btn btn-delete"
+                onClick={() => onDeleteClick(post)}
+              >
+                Xóa
+              </button>
             </td>
           </tr>
         ))}
